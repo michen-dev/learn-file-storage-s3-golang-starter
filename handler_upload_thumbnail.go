@@ -101,15 +101,15 @@ func (cfg *apiConfig) handlerUploadThumbnail(w http.ResponseWriter, r *http.Requ
 	// Update video metadata & database record
 	serverURL := fmt.Sprintf("http://localhost:%s/", "8091")
 	thumbnailURL := serverURL + fileName
-	video.ThumbnailURL = &thumbnailURL
+	video.ThumbnailURL = &thumbnailURL// Send response
+	respondWithJSON(w, http.StatusOK, video)
+	fmt.Println("Thumbnail has been uploaded successfully")
 	if err = cfg.db.UpdateVideo(video); err != nil {
 		respondWithError(w, 500, "Error updating the database", err)
 		return
 	}
 
-	// Send response
-	respondWithJSON(w, http.StatusOK, video)
-	fmt.Println("Thumbnail has been uploaded successfully")
+	
 }
 
 func getExtension(mediaType string) string {
